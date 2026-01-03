@@ -1,3 +1,10 @@
+<?php 
+
+$results = require APP_PATH . 'App.php';
+$data = $results['data'];
+
+?>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -34,20 +41,37 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- YOUR CODE -->
+                <?php
+                
+                    foreach($data as $value){
+                        echo '<tr>';
+                        foreach($value as  $key=>$cell){
+                            if ( $key === 'Amount' && $cell >= 0){
+                                echo '<td style="color: green;" >' . $cell . '</td>';
+                            }elseif($key === 'Amount' && $cell < 0){
+                                echo '<td style="color: red;" >' . $cell . '</td>';
+                            }
+                            echo '<td>'. $cell .'</td>';
+                        }
+                        echo '</tr>';
+                    }
+
+                ?>
             </tbody>
             <tfoot>
                 <tr>
                     <th colspan="3">Total Income:</th>
-                    <td><!-- YOUR CODE --></td>
+                    <td>
+                        <?php echo $results['totalIncome'] ?>
+                    </td>
                 </tr>
                 <tr>
                     <th colspan="3">Total Expense:</th>
-                    <td><!-- YOUR CODE --></td>
+                    <td><?php echo $results['totalExpenses']  ?></td>
                 </tr>
                 <tr>
                     <th colspan="3">Net Total:</th>
-                    <td><!-- YOUR CODE --></td>
+                    <td><?php echo $results['netTotal'] ?></td>
                 </tr>
             </tfoot>
         </table>
